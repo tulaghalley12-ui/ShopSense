@@ -51,11 +51,11 @@ export async function seedDatabase() {
       email: studentEmail,
       password: 'StudentPassword123!',
       role: 'customer',
-      phone: '+975 17 456 789',
+      phone: '',
       address: {
-        street: 'Royal University Campus',
-        building: 'Hostel Block B',
-        room: 'B-204'
+        street: 'Gyalpozhing College of Information Technology',
+        building: 'Block B',
+        room: 'B - 204'
       }
     });
     await student.save();
@@ -79,9 +79,9 @@ export async function seedDatabase() {
           name: 'Karma Dorji',
           email: 'karma@college.edu.bt',
           phone: '+975 17 456 789',
-          address: 'Royal University Campus',
-          building: 'Hostel Block B',
-          room: 'B-204'
+          address: 'Gyalpozhing College of Information Technology',
+          building: 'Block B',
+          room: 'B - 204'
         },
         items: [
           {

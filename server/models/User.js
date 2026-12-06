@@ -31,10 +31,57 @@ const userSchema = new mongoose.Schema({
     default: '',
     trim: true
   },
+  secondaryPhone: {
+    type: String,
+    default: '',
+    trim: true
+  },
+  profilePicture: {
+    type: String,
+    default: ''
+  },
+  bio: {
+    type: String,
+    default: '',
+    trim: true,
+    maxlength: [500, 'Bio cannot exceed 500 characters']
+  },
   address: {
-    street: { type: String, default: '' },
+    street: { type: String, default: 'Gyalpozhing College of Information Technology' },
     building: { type: String, default: '' },
     room: { type: String, default: '' }
+  },
+  billing: {
+    preferredPaymentMethod: {
+      type: String,
+      enum: ['QR Payment', 'Direct Payment'],
+      default: 'QR Payment'
+    },
+    bankName: { type: String, default: '', trim: true },
+    accountLabel: { type: String, default: '', trim: true },
+    billingAddress: { type: String, default: 'Gyalpozhing College of Information Technology', trim: true }
+  },
+  wishlist: {
+    type: [Number],
+    default: []
+  },
+  cart: {
+    type: [{
+      productId: { type: Number, required: true },
+      quantity: { type: Number, required: true, min: 1 }
+    }],
+    default: []
+  },
+  preferences: {
+    favoriteCategories: { type: [String], default: [] },
+    deliveryPreference: {
+      type: String,
+      enum: ['Hostel Room Delivery', 'Campus Store Pickup'],
+      default: 'Hostel Room Delivery'
+    },
+    preferredTimeSlot: { type: String, default: 'Anytime', trim: true },
+    orderNotifications: { type: Boolean, default: true },
+    notes: { type: String, default: '', trim: true, maxlength: [300, 'Preference notes cannot exceed 300 characters'] }
   }
 }, {
   timestamps: true
