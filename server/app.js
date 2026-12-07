@@ -8,9 +8,24 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
+const configuredClientOrigins = (process.env.CLIENT_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+const allowedClientOrigins = new Set([
+  'http://localhost:3000',
+  'https://shopsence-client-5k24.vercel.app',
+  ...configuredClientOrigins
+]);
+
 // Middlewares
 app.use(cors({
-  origin: process.env.CLIENT_ORIGIN || 'http://localhost:3000',
+  origin(origin, callback) {
+    // Allow requests without an Origin header (for example, server-to-server calls).
+    // Vercel preview deployments use unique subdomains under this project prefix.
+    const isProjectPreview = /^https:\/\/shopsence-client-5k24-[a-z0-9-]+\.vercel\.app$/i.test(origin || '');
+    callback(null, !origin || allowedClientOrigins.has(origin) || isProjectPreview);
+  },
   credentials: true
 }));
 app.use(express.json({ limit: '2mb' }));
